@@ -1,9 +1,9 @@
 // bring in the tools 
 const mongoose = require('mongoose'); // talks to MongoDB
-const bcrypt = require('bcrypt.js'); //scrambles password
+const bcrypt = require('bcryptjs'); //scrambles password
 
 // the shape and rules for user 
-const userSchema = new.mongoose.Schema(
+const userSchema = new mongoose.Schema(
     {
         name: {
             type: String,
@@ -15,13 +15,13 @@ const userSchema = new.mongoose.Schema(
             required: [true, 'Email is required'],
             unique: true, // no two users with same email
             trim: true,
-            lowecase: true, // save as lowercase
+            lowercase: true, // save as lowercase
             match: [/^\S+@\S+\.\S+$/, 'Please use a valid email'],
         },
         password: {
             type: String,
             required: [true, 'Password is required'],
-            minlength: [6, 'Password must be at lease 6 characters'],
+            minlength: [6, 'Password must be at least 6 characters'],
 
         },
     },
@@ -35,7 +35,7 @@ userSchema.pre('save', async function () {
 });
 // check a password against the saved one 
 userSchema.methods.isCorrectPassword = function (password) {
-    return.bcrypt.comapare(password, this.password);
+    return bcrypt.compare(password, this.password);
 };
 
 //never send the password back in responses 
