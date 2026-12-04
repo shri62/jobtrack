@@ -1,0 +1,17 @@
+// Load secrets from the .env file (must be first)
+require ('dotenv') .config();
+//Bring in the tools we installed
+const express = require('express'); // builds the server
+const cors = require('cors') // lets React talk to this server
+//create the server 
+const app = express();
+// Middleware: runs on every request before the routes
+app.use(cors({origin : process.env.CLIENT_URL}));// allow only my React app
+app.use(express.json());// read JSON from the request body
+//Test route: visit http://localhost:3000/ to check the server works
+app.get('/', (req, res) =>{
+    res.json({ message : 'JobTrack API is running'});
+});
+//Choose the port and start listening for requests
+const PORT = process.env.PORT || 3000; // use .env port, 3000
+app.listen(PORT, () => console.log(`Server running on the port ${PORT}`));
