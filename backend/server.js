@@ -3,6 +3,7 @@ require ('dotenv') .config();
 //Bring in the tools we installed
 const express = require('express'); // builds the server
 const cors = require('cors') // lets React talk to this server
+const connectDB = require('./config/db'); // database connection
 //create the server 
 const app = express();
 // Middleware: runs on every request before the routes
@@ -14,4 +15,6 @@ app.get('/', (req, res) =>{
 });
 //Choose the port and start listening for requests
 const PORT = process.env.PORT || 3000; // use .env port, 3000
-app.listen(PORT, () => console.log(`Server running on the port ${PORT}`));
+connectDB().then(() => {
+    app.listen(PORT, () => console.log(`Server running on the port ${PORT}`));
+});
