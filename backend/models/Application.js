@@ -19,6 +19,40 @@ const applicationSchema = new mongoose.Schema(
             trim: true,
         },
 
-        
-    }
-)
+        description: {
+            type: String,
+            trim: true,
+            default:'', // notes: interview monday 10 am
+                    },
+         
+           jobUrl: {
+            type: String, 
+            trim: true, 
+            default: '', //link to the job posting
+           },       
+           
+           status: {
+            type: String,
+            enum: { values: STATUSES, message: '{VALUE} is not a valid status' },
+           },
+
+           // the job search this application belongs to
+           jobSearch: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'JobSearch',
+            required: true,
+           },
+
+           // the user who owns it
+           owner: {
+             type: mongoose.Schema.Types.ObjectId,
+             ref: 'User',
+             required: true,
+           },
+
+    },
+    { timestamps: true }
+);
+
+//make the model and share it 
+module.exports = mongoose.model('Application', applicationSchema);
