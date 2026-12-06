@@ -21,6 +21,17 @@ try {
     if (!user) {
         return res.status(401).json({ message : 'User no longer exist'});
     }
+    //aatach the user to request, so routes know who is asking
+    req.user = user;
+
+    //all good , go on route 
+    next();
+
+}catch (error) {
+    // the token was faked or changed or expired
+    return res.status(401).json({ message: 'Invild or expired token'});
 }
 
-}
+};
+//share route will use it 
+module.exports = protect;
