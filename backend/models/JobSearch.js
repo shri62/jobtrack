@@ -2,7 +2,7 @@
 const mongoose = require('mongoose');
 
 // the pic for job search
-const jobSearchSchema = new.mongoose.Schema(
+const jobSearchSchema = new mongoose.Schema(
     {
         name: {
 
@@ -12,7 +12,7 @@ const jobSearchSchema = new.mongoose.Schema(
         maxlength: [100, 'Name must be 100 Characters or less'],
         },
 
-        discription: {
+        description: {
             type: String,
             trim: true,
             default: '',        // empty if the user leaves it blanck
@@ -32,4 +32,4 @@ const jobSearchSchema = new.mongoose.Schema(
 );
 
 //make the model and share
-module.exports = mongoose.model('JobSearch, jobSearchSchema');
+module.exports = mongoose.model('JobSearch', jobSearchSchema);
