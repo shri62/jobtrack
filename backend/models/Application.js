@@ -13,7 +13,7 @@ const applicationSchema = new mongoose.Schema(
             trim: true,
         },
 
-        postion: {
+        position: {
             type: String,
             required: [true, 'postion is required'],
             trim: true,
@@ -34,6 +34,7 @@ const applicationSchema = new mongoose.Schema(
            status: {
             type: String,
             enum: { values: STATUSES, message: '{VALUE} is not a valid status' },
+            default: 'Wishlist', // starting new applications here
            },
 
            // the job search this application belongs to
