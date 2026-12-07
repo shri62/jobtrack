@@ -2,34 +2,36 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
-//make a token that holds the user's ID, valid for 7 days 
+//make a token that holds the user's ID, valid for 7 days
 const signToken = (user) =>
-    jwt.sign({id: user._id }, process.env.JWT_SECRET, {expiresIN: '7d'});
+    jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
+
+
 
 //register: POST/api/users/register
 const registerUser = async (req, res) => {
   try {
-    // 1. Take name, email and password from what React sent
+    // take name, email and password from what React sent
     const { name, email, password } = req.body;
 
-    // 2. All three are needed
+    // all three are needed
     if (!name || !email || !password) {
       return res.status(400).json({ message: 'Name, email and password are required' });
     }
 
-    // 3. Stop if this email is already registered
+    // stop if this email is already registered
     const existing = await User.findOne({ email: String(email).toLowerCase() });
     if (existing) {
       return res.status(400).json({ message: 'Email is already registered' });
     }
 
-    // 4. Create the user (the pre-save hook hashes the password)
+    //create the user (the pre-save hook hashes the password)
     const user = await User.create({ name, email, password });
 
-    // 5. Send back a token and the user (password removed by toJSON)
+    // send back a token and the user (password removed by toJSON)
     res.status(201).json({ token: signToken(user), user });
   } catch (error) {
-    // Rule broken in the model, e.g. bad email or short password
+    // rule broken in the model, e.g. bad email or short password
     if (error.name === 'ValidationError') {
       return res.status(400).json({ message: error.message });
     }
@@ -40,22 +42,22 @@ const registerUser = async (req, res) => {
 // LOGIN: POST /api/users/login
 const loginUser = async (req, res) => {
   try {
-    // 1. Take email and password from what React sent
+    // take email and password from what React sent
     const { email, password } = req.body;
 
     if (!email || !password) {
       return res.status(400).json({ message: 'Email and password are required' });
     }
 
-    // 2. Find the user by email
+    // find the user by email
     const user = await User.findOne({ email: String(email).toLowerCase() });
 
-    // 3. No user, or wrong password? Same message for both
+    // no user, or wrong password? Same message for both
     if (!user || !(await user.isCorrectPassword(String(password)))) {
       return res.status(401).json({ message: 'Incorrect email or password' });
     }
 
-    // 4. Correct: send back a token and the user
+    // correct: send back a token and the user
     res.json({ token: signToken(user), user });
   } catch (error) {
     res.status(500).json({ message: 'Server error' });
