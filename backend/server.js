@@ -4,15 +4,23 @@ require ('dotenv') .config();
 const express = require('express'); // builds the server
 const cors = require('cors') // lets React talk to this server
 const connectDB = require('./config/db'); // database connection
+const userRoutes = require('./routes/userRoutes');
+
 //create the server 
 const app = express();
 // Middleware: runs on every request before the routes
 app.use(cors({origin : process.env.CLIENT_URL}));// allow only my React app
 app.use(express.json());// read JSON from the request body
 //Test route: visit http://localhost:3000/ to check the server works
+
 app.get('/', (req, res) =>{
     res.json({ message : 'JobTrack API is running'});
 });
+//// All user URLs start with /api/users
+app.use('/api/users', userRoutes);
+
+
+
 //Choose the port and start listening for requests
 const PORT = process.env.PORT || 3000; // use .env port, 3000
 connectDB().then(() => {
