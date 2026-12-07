@@ -3,16 +3,16 @@ const express = require('express');
 const router = express.Router();
 
 // bring in the controller function (the work)
-const { rigisterUser, loginUser, getMe } = require('../controllers/userControllers');
+const { registerUser, loginUser, getMe } = require('../controllers/userController');
 
 // bring in the middleware, login check,
 const protect = require('../middleware/auth');
-const { registerUser } = require('../controllers/userController');
+
 
 //URL functionn
-router.post('/rigister', registerUser); //anyone can sign up
+router.post('/register', registerUser); //anyone can sign up
 router.post('/login', loginUser); // anyone can login
-router.get('/me', protect, getme); // only people that are loggedin
+router.get('/me', protect, getMe); // only people that are loggedin
 
 //share the router so server.js use it
 module.exports = router;
