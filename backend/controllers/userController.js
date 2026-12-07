@@ -60,6 +60,7 @@ const loginUser = async (req, res) => {
     // correct: send back a token and the user
     res.json({ token: signToken(user), user });
   } catch (error) {
+    console.error('Login error:', error); // show the real reason in the terminal
     res.status(500).json({ message: 'Server error' });
   }
 };
