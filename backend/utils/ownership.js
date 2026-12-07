@@ -1,4 +1,4 @@
-// Bring in the tools
+// bring in the tools
 const mongoose = require('mongoose');
 const JobSearch = require('../models/JobSearch');
 
