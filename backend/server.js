@@ -5,6 +5,8 @@ const express = require('express'); // builds the server
 const cors = require('cors') // lets React talk to this server
 const connectDB = require('./config/db'); // database connection
 const userRoutes = require('./routes/userRoutes');
+const jobSearchRoutes = require('./routes/jobSearchRoutes'); // job search + application routes
+
 
 //create the server 
 const app = express();
@@ -18,6 +20,14 @@ app.get('/', (req, res) =>{
 });
 //// All user URLs start with /api/users
 app.use('/api/users', userRoutes);
+
+// all job search URLs start with /api/searches
+app.use('/api/searches', jobSearchRoutes);
+
+// any other URL: not found
+app.use((req, res) => {
+  res.status(404).json({ message: 'Route not found' });
+});
 
 
 
