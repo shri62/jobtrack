@@ -31,7 +31,7 @@ const createSearch = async (req, res) => {
     // owner comes from the token, NOT from the user's request
     const search = await JobSearch.create({ name, description, owner: req.user._id });
     res.status(201).json(search);
-  } catch (errior) {
+  } catch (error) {
     sendError(res, error, 'Create search');
   }
 };
