@@ -9,3 +9,13 @@ import './index.css';
 //put the app on the page , means warpped in
 //browserRouter lets have pages urls
 //authPrivider: shares login info with every page
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <BrowserRouter>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </BrowserRouter>
+  </StrictMode>
+);
