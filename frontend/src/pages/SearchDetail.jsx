@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import useFetch from '../hooks/useFetch';
 import Spinner from '../components/Spinner';
 import ErrorMessage from '../components/ErrorMessage';
-import StatusColumn from '../components/StatusColumn';
+import StatusColumn from '../components/StatusColumn.jsx';
 import ApplicationForm from '../components/ApplicationForm';
 
 // the five stages, in board order
