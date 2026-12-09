@@ -11,7 +11,8 @@ const jobSearchRoutes = require('./routes/jobSearchRoutes'); // job search + app
 //create the server 
 const app = express();
 // Middleware: runs on every request before the routes
-app.use(cors({origin : process.env.CLIENT_URL}));// allow only my React app
+app.use(cors({ origin: (process.env.CLIENT_URL || '').trim() })); // allow only my React app, trim removes hidden spaces and line breaks
+
 app.use(express.json());// read JSON from the request body
 //Test route: visit http://localhost:3000/ to check the server works
 
