@@ -20,3 +20,35 @@ body {
   color: var(--text);
   background: var(--bg);
 }
+
+h1,
+h2,
+h3 {
+  margin: 0 0 8px;
+}
+a {
+  color: var(--primary);
+}
+
+/* page width */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* top bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: var(--primary);
+}
+
+.brand {
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+}
